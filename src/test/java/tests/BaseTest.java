@@ -26,7 +26,7 @@ public class BaseTest {
     }
 
     @AfterEach
-    public void TearDown() {
+    public void tearDown() {
         driver.quit();
     }
 }

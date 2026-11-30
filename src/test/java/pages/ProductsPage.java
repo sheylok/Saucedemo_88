@@ -1,6 +1,5 @@
 package pages;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class ProductsPage {
@@ -10,7 +9,7 @@ public class ProductsPage {
         this.driver = driver;
     }
 
-    public boolean successLogin() {
+    public boolean inventoryPageOpen() {
         return driver.getCurrentUrl().contains("inventory.html");
     }
 }

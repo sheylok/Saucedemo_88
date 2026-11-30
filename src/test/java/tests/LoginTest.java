@@ -1,7 +1,7 @@
 package tests;
 
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -21,7 +21,7 @@ public class LoginTest extends BaseTest {
         loginPage.open();
         loginPage.login("standard_user", "secret_sauce");
 
-        assertTrue(productsPage.successLogin());
+        assertTrue(productsPage.inventoryPageOpen());
     }
 
     @Test
@@ -29,7 +29,7 @@ public class LoginTest extends BaseTest {
         loginPage.open();
         long startTime = System.currentTimeMillis();
         loginPage.login("performance_glitch_user", "secret_sauce");
-        assertTrue(productsPage.successLogin());
+        assertTrue(productsPage.inventoryPageOpen());
         long duration = System.currentTimeMillis() - startTime;
         assertTrue(duration >= 5000);
     }
