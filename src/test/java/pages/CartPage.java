@@ -13,6 +13,9 @@ import java.time.Duration;
 
 public class CartPage extends BasePage {
 
+    private final By productsNameInCart = By.className("inventory_item_name");
+    private final By checkoutBtn = By.cssSelector("[data-test='checkout']");
+
     public CartPage(WebDriver driver) {
         super(driver);
     }
@@ -35,7 +38,4 @@ public class CartPage extends BasePage {
     public void clickCheckoutButton() {
         driver.findElement(checkoutBtn).click();
     }
-
-    private final By productsNameInCart = By.className("inventory_item_name");
-    private final By checkoutBtn = By.cssSelector("[data-test='checkout']");
 }

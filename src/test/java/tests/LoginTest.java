@@ -112,4 +112,3 @@ public class LoginTest extends BaseTest {
         cartPage.clickCheckoutButton();
     }
 }
-
