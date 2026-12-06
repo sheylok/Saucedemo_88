@@ -4,19 +4,18 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 /**
- * Authorization page*/
+ * Authorization page
+ */
 
-public class LoginPage {
+public class LoginPage extends BasePage {
+    public LoginPage(WebDriver driver) {
+        super(driver);
+    }
+
     private final By loginInput = By.cssSelector("#user-name");
     private final By passwordInput = By.cssSelector("#password");
     private final By submitBtn = By.cssSelector("#login-button");
     private final By error = By.cssSelector("[data-test='error']");
-
-    WebDriver driver;
-
-    public LoginPage(WebDriver driver) {
-        this.driver = driver;
-    }
 
     public void open() {
         driver.get("https://www.saucedemo.com/");
