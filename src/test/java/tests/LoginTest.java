@@ -4,16 +4,20 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import user.User;
+import user.UserFactory;
 
 import java.util.Arrays;
 import java.util.List;
 
+import static enums.TitleNaming.PRODUCTS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static user.UserFactory.*;
 
 public class LoginTest extends BaseTest {
 
-    @ParameterizedTest(name = "Проверка входа: логин {0} и пароль{1}")
+   @ParameterizedTest(name = "Проверка входа: логин {0} и пароль{1}")
     @CsvSource({
             "locked_out_user, secret_sauce, 'Epic sadface: Sorry, this user has been locked out.'",
             "Standard_user, secret_sauce, 'Epic sadface: Username and password do not match any user in this service'",
@@ -23,7 +27,7 @@ public class LoginTest extends BaseTest {
 
     public void loginWithLockedOutUser(String username, String password, String expectedError) {
         loginPage.open();
-        loginPage.login(username, password);
+        loginPage.login(withLockedUserPermission());
 
         assertTrue(loginPage.erorrVisible());
         assertEquals(loginPage.getErorrText(), expectedError);
@@ -33,7 +37,7 @@ public class LoginTest extends BaseTest {
     @DisplayName("Проверка авторизации с корректными данными")
     public void loginWithCorrectUser() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withAdminPermission());
 
         assertTrue(productsPage.inventoryPageOpen());
     }
@@ -42,7 +46,7 @@ public class LoginTest extends BaseTest {
     public void loginWithGlitchUser() {
         loginPage.open();
         long startTime = System.currentTimeMillis();
-        loginPage.login("performance_glitch_user", "secret_sauce");
+        loginPage.login(withGlitchUserPermission());
         assertTrue(productsPage.inventoryPageOpen());
         long duration = System.currentTimeMillis() - startTime;
         assertTrue(duration >= 5000);
@@ -51,7 +55,7 @@ public class LoginTest extends BaseTest {
     @Test
     public void addItemToCart() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withAdminPermission());
 
         assertTrue(productsPage.inventoryPageOpen());
 
@@ -64,7 +68,7 @@ public class LoginTest extends BaseTest {
     @DisplayName("Проверка перехода в корзину")
     public void pageCartOpened() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withAdminPermission());
         assertTrue(productsPage.inventoryPageOpen());
 
         productsPage.addBackpackToCart();
@@ -77,7 +81,7 @@ public class LoginTest extends BaseTest {
     @DisplayName("Проверка добавленных товаров в корзине")
     public void checkCartList() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withAdminPermission());
         assertTrue(productsPage.inventoryPageOpen());
 
         List<String> goodList = Arrays.asList(
@@ -99,7 +103,7 @@ public class LoginTest extends BaseTest {
     @DisplayName("Проверка кнопки Checkout")
     public void checkoutButtonTest() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withAdminPermission());
         assertTrue(productsPage.inventoryPageOpen());
 
         productsPage.addBackpackToCart();
