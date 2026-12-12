@@ -11,6 +11,7 @@ import java.time.Duration;
 import pages.CartPage;
 import pages.LoginPage;
 import pages.ProductsPage;
+import utils.PropertyReader;
 
 public class BaseTest {
     WebDriver driver;
