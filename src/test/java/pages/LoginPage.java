@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import user.User;
@@ -18,10 +19,12 @@ public class LoginPage extends BasePage {
     private final By submitBtn = By.cssSelector("#login-button");
     private final By error = By.cssSelector("[data-test='error']");
 
+    @Step("Открыть сайт Saucedemo")
     public void open() {
         driver.get("https://www.saucedemo.com/");
     }
 
+    @Step("Авторизация пользователя: {user.email}")
     public void login(User user) {
         driver.findElement(loginInput).sendKeys(user.getEmail());
         driver.findElement(passwordInput).sendKeys(user.getPassword());

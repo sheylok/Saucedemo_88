@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -35,6 +36,7 @@ public class CartPage extends BasePage {
         return driver.findElement(checkoutBtn).getCssValue("background-color");
     }
 
+    @Step("Нажать на кнопку Checkout")
     public void clickCheckoutButton() {
         driver.findElement(checkoutBtn).click();
     }

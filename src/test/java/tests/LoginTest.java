@@ -1,5 +1,6 @@
 package tests;
 
+import io.qameta.allure.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -15,7 +16,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.*;
 
+@Epic("Прверка добавления товаров")
+@Feature("Авторизация и корзина")
+@Owner("Oksana Avdyakova, TG: @Sheylok")
+
+
 public class LoginTest extends BaseTest {
+
+    @Severity(SeverityLevel.BLOCKER)
+    @Story("Авторизация")
 
    @ParameterizedTest(name = "Проверка входа: логин {0} и пароль{1}")
     @CsvSource({
@@ -34,6 +43,8 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
+    @TmsLink("Saucedemo_88")
+    @Issue("Saucedemo_88")
     @DisplayName("Проверка авторизации с корректными данными")
     public void loginWithCorrectUser() {
         loginPage.open();
@@ -43,6 +54,9 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
+    @TmsLink("Saucedemo_88")
+    @Issue("Saucedemo_88")
+    @DisplayName("Проверка входа с задержкой")
     public void loginWithGlitchUser() {
         loginPage.open();
         long startTime = System.currentTimeMillis();
@@ -52,7 +66,13 @@ public class LoginTest extends BaseTest {
         assertTrue(duration >= 5000);
     }
 
+    @Story("Добавление товара")
+    @Severity(SeverityLevel.BLOCKER)
+
     @Test
+    @TmsLink("Saucedemo_88")
+    @Issue("Saucedemo_88")
+    @DisplayName("Проверка добавления товара в корзину")
     public void addItemToCart() {
         loginPage.open();
         loginPage.login(withAdminPermission());
@@ -65,6 +85,8 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
+    @TmsLink("Saucedemo_88")
+    @Issue("Saucedemo_88")
     @DisplayName("Проверка перехода в корзину")
     public void pageCartOpened() {
         loginPage.open();
@@ -78,6 +100,8 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
+    @TmsLink("Saucedemo_88")
+    @Issue("Saucedemo_88")
     @DisplayName("Проверка добавленных товаров в корзине")
     public void checkCartList() {
         loginPage.open();
@@ -100,6 +124,8 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
+    @TmsLink("Saucedemo_88")
+    @Issue("Saucedemo_88")
     @DisplayName("Проверка кнопки Checkout")
     public void checkoutButtonTest() {
         loginPage.open();
