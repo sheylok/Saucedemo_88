@@ -12,5 +12,4 @@ public enum TitleNaming {
 
     private final String displayName;
     private final String shortVersion;
-
 }
