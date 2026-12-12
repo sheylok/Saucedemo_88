@@ -1,5 +1,4 @@
 package enums;
-
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
