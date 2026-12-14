@@ -19,13 +19,10 @@ import static user.UserFactory.*;
 @Epic("Прверка добавления товаров")
 @Feature("Авторизация и корзина")
 @Owner("Oksana Avdyakova, TG: @Sheylok")
-
-
 public class LoginTest extends BaseTest {
 
     @Severity(SeverityLevel.BLOCKER)
     @Story("Авторизация")
-
    @ParameterizedTest(name = "Проверка входа: логин {0} и пароль{1}")
     @CsvSource({
             "locked_out_user, secret_sauce, 'Epic sadface: Sorry, this user has been locked out.'",
@@ -68,7 +65,6 @@ public class LoginTest extends BaseTest {
 
     @Story("Добавление товара")
     @Severity(SeverityLevel.BLOCKER)
-
     @Test
     @TmsLink("Saucedemo_88")
     @Issue("Saucedemo_88")
