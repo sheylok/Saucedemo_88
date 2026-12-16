@@ -1,6 +1,7 @@
 package tests;
 
 import io.qameta.allure.*;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -23,7 +24,7 @@ public class LoginTest extends BaseTest {
 
     @Severity(SeverityLevel.BLOCKER)
     @Story("Авторизация")
-   @ParameterizedTest(name = "Проверка входа: логин {0} и пароль{1}")
+    @ParameterizedTest(name = "Проверка входа: логин {0} и пароль{1}")
     @CsvSource({
             "locked_out_user, secret_sauce, 'Epic sadface: Sorry, this user has been locked out.'",
             "Standard_user, secret_sauce, 'Epic sadface: Username and password do not match any user in this service'",
@@ -44,10 +45,12 @@ public class LoginTest extends BaseTest {
     @Issue("Saucedemo_88")
     @DisplayName("Проверка авторизации с корректными данными")
     public void loginWithCorrectUser() {
-        loginPage.open();
-        loginPage.login(withAdminPermission());
+        SoftAssertions softly = new SoftAssertions();
+        loginPage.open()
+                .login(withAdminPermission());
 
-        assertTrue(productsPage.inventoryPageOpen());
+        softly.assertThat(productsPage.inventoryPageOpen()).isTrue();
+        softly.assertAll();
     }
 
     @Test
@@ -55,12 +58,14 @@ public class LoginTest extends BaseTest {
     @Issue("Saucedemo_88")
     @DisplayName("Проверка входа с задержкой")
     public void loginWithGlitchUser() {
+        SoftAssertions softly = new SoftAssertions();
         loginPage.open();
         long startTime = System.currentTimeMillis();
         loginPage.login(withGlitchUserPermission());
-        assertTrue(productsPage.inventoryPageOpen());
+        softly.assertThat(productsPage.inventoryPageOpen()).isTrue();
         long duration = System.currentTimeMillis() - startTime;
-        assertTrue(duration >= 5000);
+        softly.assertThat(duration >= 5000).isTrue();
+        softly.assertAll();
     }
 
     @Story("Добавление товара")
@@ -70,14 +75,16 @@ public class LoginTest extends BaseTest {
     @Issue("Saucedemo_88")
     @DisplayName("Проверка добавления товара в корзину")
     public void addItemToCart() {
-        loginPage.open();
-        loginPage.login(withAdminPermission());
+        SoftAssertions softly = new SoftAssertions();
+        loginPage.open()
+                .login(withAdminPermission());
 
-        assertTrue(productsPage.inventoryPageOpen());
+        softly.assertThat(productsPage.inventoryPageOpen()).isTrue();
 
         productsPage.addBackpackToCart();
-        assertEquals("1", productsPage.getCartBadgeText());
-        assertEquals("Remove", productsPage.getRemoveButtonText());
+        softly.assertThat(productsPage.getCartBadgeText()).isEqualTo("1");
+        softly.assertThat(productsPage.getRemoveButtonText()).isEqualTo("Remove");
+        softly.assertAll();
     }
 
     @Test
@@ -85,14 +92,16 @@ public class LoginTest extends BaseTest {
     @Issue("Saucedemo_88")
     @DisplayName("Проверка перехода в корзину")
     public void pageCartOpened() {
-        loginPage.open();
-        loginPage.login(withAdminPermission());
-        assertTrue(productsPage.inventoryPageOpen());
+        SoftAssertions softly = new SoftAssertions();
+        loginPage.open()
+                .login(withAdminPermission());
+        softly.assertThat(productsPage.inventoryPageOpen()).isTrue();
 
-        productsPage.addBackpackToCart();
-        productsPage.openCart();
+        productsPage.addBackpackToCart()
+                .openCart();
 
-        assertTrue(cartPage.cartPageOpened());
+        softly.assertThat(cartPage.cartPageOpened()).isTrue();
+        softly.assertAll();
     }
 
     @Test
@@ -100,9 +109,10 @@ public class LoginTest extends BaseTest {
     @Issue("Saucedemo_88")
     @DisplayName("Проверка добавленных товаров в корзине")
     public void checkCartList() {
-        loginPage.open();
-        loginPage.login(withAdminPermission());
-        assertTrue(productsPage.inventoryPageOpen());
+        SoftAssertions softly = new SoftAssertions();
+        loginPage.open()
+                .login(withAdminPermission());
+        softly.assertThat(productsPage.inventoryPageOpen()).isTrue();
 
         List<String> goodList = Arrays.asList(
                 "sauce-labs-backpack",
@@ -114,9 +124,10 @@ public class LoginTest extends BaseTest {
         }
 
         productsPage.openCart();
-        assertTrue(cartPage.cartPageOpened());
+        softly.assertThat(cartPage.cartPageOpened()).isTrue();
 
-        assertEquals(3, cartPage.getProductsCount());
+        softly.assertThat(cartPage.getProductsCount()).isEqualTo(3);
+        softly.assertAll();
     }
 
     @Test
@@ -124,17 +135,17 @@ public class LoginTest extends BaseTest {
     @Issue("Saucedemo_88")
     @DisplayName("Проверка кнопки Checkout")
     public void checkoutButtonTest() {
-        loginPage.open();
-        loginPage.login(withAdminPermission());
-        assertTrue(productsPage.inventoryPageOpen());
+        SoftAssertions softly = new SoftAssertions();
+        loginPage.open()
+                .login(withAdminPermission());
+        softly.assertThat(productsPage.inventoryPageOpen()).isTrue();
 
-        productsPage.addBackpackToCart();
-        productsPage.openCart();
+        productsPage.addBackpackToCart()
+                .openCart();
 
-        String expectedColor = "rgba(61, 220, 145, 1)";
-        String actualColor = cartPage.getCheckoutButtonColor();
-        assertEquals(expectedColor, actualColor);
+        softly.assertThat(cartPage.getCheckoutButtonColor()).isEqualTo("rgba(61, 220, 145, 1)");
 
         cartPage.clickCheckoutButton();
+        softly.assertAll();
     }
 }
