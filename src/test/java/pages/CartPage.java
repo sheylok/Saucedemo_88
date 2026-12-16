@@ -37,7 +37,8 @@ public class CartPage extends BasePage {
     }
 
     @Step("Нажать на кнопку Checkout")
-    public void clickCheckoutButton() {
+    public CartPage clickCheckoutButton() {
         driver.findElement(checkoutBtn).click();
+        return this;
     }
 }

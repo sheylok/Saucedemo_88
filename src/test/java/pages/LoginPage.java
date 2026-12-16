@@ -20,15 +20,17 @@ public class LoginPage extends BasePage {
     private final By error = By.cssSelector("[data-test='error']");
 
     @Step("Открыть сайт Saucedemo")
-    public void open() {
+    public LoginPage open() {
         driver.get("https://www.saucedemo.com/");
+        return this;
     }
 
     @Step("Авторизация пользователя: {user.email}")
-    public void login(User user) {
+    public LoginPage login(User user) {
         driver.findElement(loginInput).sendKeys(user.getEmail());
         driver.findElement(passwordInput).sendKeys(user.getPassword());
         driver.findElement(submitBtn).click();
+        return this;
     }
 
     public boolean erorrVisible() {
