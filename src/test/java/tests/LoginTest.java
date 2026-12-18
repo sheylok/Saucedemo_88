@@ -21,6 +21,7 @@ import static user.UserFactory.*;
 @Feature("Авторизация и корзина")
 @Owner("Oksana Avdyakova, TG: @Sheylok")
 public class LoginTest extends BaseTest {
+    private SoftAssertions softly = new SoftAssertions();
 
     @Severity(SeverityLevel.BLOCKER)
     @Story("Авторизация")
@@ -45,7 +46,6 @@ public class LoginTest extends BaseTest {
     @Issue("Saucedemo_88")
     @DisplayName("Проверка авторизации с корректными данными")
     public void loginWithCorrectUser() {
-        SoftAssertions softly = new SoftAssertions();
         loginPage.open()
                 .login(withAdminPermission());
 
@@ -58,7 +58,6 @@ public class LoginTest extends BaseTest {
     @Issue("Saucedemo_88")
     @DisplayName("Проверка входа с задержкой")
     public void loginWithGlitchUser() {
-        SoftAssertions softly = new SoftAssertions();
         loginPage.open();
         long startTime = System.currentTimeMillis();
         loginPage.login(withGlitchUserPermission());
@@ -75,7 +74,6 @@ public class LoginTest extends BaseTest {
     @Issue("Saucedemo_88")
     @DisplayName("Проверка добавления товара в корзину")
     public void addItemToCart() {
-        SoftAssertions softly = new SoftAssertions();
         loginPage.open()
                 .login(withAdminPermission());
 
@@ -92,7 +90,6 @@ public class LoginTest extends BaseTest {
     @Issue("Saucedemo_88")
     @DisplayName("Проверка перехода в корзину")
     public void pageCartOpened() {
-        SoftAssertions softly = new SoftAssertions();
         loginPage.open()
                 .login(withAdminPermission());
         softly.assertThat(productsPage.inventoryPageOpen()).isTrue();
@@ -109,7 +106,6 @@ public class LoginTest extends BaseTest {
     @Issue("Saucedemo_88")
     @DisplayName("Проверка добавленных товаров в корзине")
     public void checkCartList() {
-        SoftAssertions softly = new SoftAssertions();
         loginPage.open()
                 .login(withAdminPermission());
         softly.assertThat(productsPage.inventoryPageOpen()).isTrue();
@@ -135,7 +131,6 @@ public class LoginTest extends BaseTest {
     @Issue("Saucedemo_88")
     @DisplayName("Проверка кнопки Checkout")
     public void checkoutButtonTest() {
-        SoftAssertions softly = new SoftAssertions();
         loginPage.open()
                 .login(withAdminPermission());
         softly.assertThat(productsPage.inventoryPageOpen()).isTrue();
