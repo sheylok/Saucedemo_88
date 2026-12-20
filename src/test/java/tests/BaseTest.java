@@ -1,5 +1,6 @@
 package tests;
 
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -18,10 +19,14 @@ import utils.PropertyReader;
 @ExtendWith(AllureScreenshotExtension.class)
 
 public class BaseTest {
-    WebDriver driver;
+
+    private static final ThreadLocal<WebDriver> DRIVER =
+            new ThreadLocal<>();
+
     LoginPage loginPage;
     ProductsPage productsPage;
     CartPage cartPage;
+    protected SoftAssertions softly;
 
     @BeforeEach
     public void setUp() {
@@ -29,15 +34,28 @@ public class BaseTest {
         options.addArguments("start-maximized");
         options.addArguments("incognito");
 
-        driver = new ChromeDriver(options);
+        WebDriver driver = new ChromeDriver(options);
+        DRIVER.set(driver);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(4));
         loginPage = new LoginPage(driver);
         productsPage = new ProductsPage(driver);
         cartPage = new CartPage(driver);
+        softly = new SoftAssertions();
+    }
+    public WebDriver getDriver() {
+        return DRIVER.get();
     }
 
     @AfterEach
     public void tearDown() {
-        driver.quit();
+        WebDriver driver = DRIVER.get();
+
+        if (driver != null) {
+            try {
+                driver.quit();
+            } finally {
+                DRIVER.remove();
+            }
+        }
     }
 }

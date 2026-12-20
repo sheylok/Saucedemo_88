@@ -24,14 +24,16 @@ public class ProductsPage extends BasePage {
     }
 
     @Step("Добавить в корзину товар: {productName}")
-    public void addProductToCart(String productName) {
+    public ProductsPage addProductToCart(String productName) {
         By productBtn = By.cssSelector("[data-test='add-to-cart-" + productName + "']");
         driver.findElement(productBtn).click();
+        return this;
     }
 
     @Step("Добавить рюкзак в корзину")
-    public void addBackpackToCart() {
+    public ProductsPage addBackpackToCart() {
         driver.findElement(addBackpackToCartBtn).click();
+        return this;
     }
 
     public String getCartBadgeText() {
@@ -43,7 +45,8 @@ public class ProductsPage extends BasePage {
     }
 
     @Step("Открыть корзину")
-    public void openCart() {
+    public ProductsPage openCart() {
         driver.findElement(cartIcon).click();
+        return this;
     }
 }
